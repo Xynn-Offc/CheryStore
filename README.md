@@ -1,2 +1,0 @@
-# CheryStore
-Store 
