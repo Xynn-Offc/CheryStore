@@ -1,0 +1,1396 @@
+<!DOCTYPE html>
+<html lang="id" class="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CheryvL Store - Jasa Penambah Engagement Sosial Media</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: '#ec4899',
+                        darkbg: '#0f172a',
+                    },
+                    boxShadow: {
+                        'neob': '4px 4px 0px #000000',
+                        'neob-sm': '2px 2px 0px #000000',
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .neob-box {
+            border: 3px solid #000000;
+            box-shadow: 4px 4px 0px #000000;
+            transition: all 0.1s ease;
+        }
+        .neob-box:hover {
+            transform: translate(-1px, -1px);
+            box-shadow: 5px 5px 0px #000000;
+        }
+        .neob-box:active {
+            transform: translate(2px, 2px);
+            box-shadow: 2px 2px 0px #000000;
+        }
+        .dark .neob-box {
+            border: 3px solid #f472b6;
+            box-shadow: 4px 4px 0px #f472b6;
+        }
+        .dark .neob-box:hover {
+            box-shadow: 5px 5px 0px #f472b6;
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        /* Animasi Ketukan (Tap Ripple & Ring) */
+        .tap-ripple {
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            width: 18px;
+            height: 18px;
+            margin-left: -9px;
+            margin-top: -9px;
+            border-radius: 9999px;
+            border: 3px solid #ec4899;
+            background: rgba(236, 72, 153, 0.25);
+            transform: scale(0.2);
+            opacity: 1;
+            animation: tapPulse 0.42s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        .dark .tap-ripple {
+            border-color: #f472b6;
+            background: rgba(244, 114, 182, 0.25);
+        }
+        @keyframes tapPulse {
+            0% { transform: scale(0.25); opacity: 1; }
+            70% { transform: scale(2.4); opacity: 0.55; }
+            100% { transform: scale(3.1); opacity: 0; }
+        }
+        .tap-pop {
+            animation: tapPopAnim 0.16s ease-out;
+        }
+        @keyframes tapPopAnim {
+            0% { transform: scale(1); }
+            50% { transform: scale(0.95); }
+            100% { transform: scale(1); }
+        }
+
+        /* Notifikasi Bilah (Top Toast Bar) */
+        #cheryToastBar {
+            position: fixed;
+            top: 68px;
+            left: 50%;
+            transform: translate(-50%, -140%);
+            z-index: 9998;
+            width: min(92vw, 480px);
+            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
+            opacity: 0;
+            pointer-events: none;
+        }
+        #cheryToastBar.show {
+            transform: translate(-50%, 0);
+            opacity: 1;
+            pointer-events: auto;
+        }
+    </style>
+</head>
+<body class="bg-slate-100 dark:bg-slate-950 text-slate-800 dark:text-slate-100 min-h-screen transition-colors duration-200 pb-16">
+
+    <!-- NOTIFIKASI BILAH GLOBAL -->
+    <div id="cheryToastBar" class="neob-box bg-white dark:bg-slate-900 rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-3 text-xs font-extrabold">
+        <div class="flex items-center gap-2.5 min-w-0">
+            <span id="cheryToastIcon" class="w-6 h-6 rounded-md bg-pink-500 text-white flex items-center justify-center shrink-0 border border-black">
+                <i class="fa-solid fa-bell text-[11px]"></i>
+            </span>
+            <span id="cheryToastText" class="truncate">Notifikasi</span>
+        </div>
+        <button onclick="hideToastBar()" class="text-[11px] px-2 py-0.5 rounded bg-slate-200 dark:bg-slate-800 border border-black shrink-0">OK</button>
+    </div>
+
+    <!-- HEADER / NAVBAR -->
+    <header class="sticky top-0 z-50 bg-white dark:bg-slate-900 border-b-4 border-black dark:border-pink-500 px-3 py-2.5 flex items-center justify-between gap-2 shadow-md">
+        <div class="flex items-center gap-2 min-w-0">
+            <button onclick="toggleSidebar()" class="w-9 h-9 neob-box bg-pink-400 dark:bg-pink-600 text-white rounded-lg flex items-center justify-center font-bold text-base shrink-0">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+            <div class="flex items-center gap-2 min-w-0">
+                <img id="headerDevAvatar" src="https://u.pone.rs/osaljtnq.jpg" alt="Logo" class="w-8 h-8 rounded-full object-cover border-2 border-black dark:border-pink-500 shrink-0">
+                <div class="truncate">
+                    <h1 class="font-extrabold text-xs sm:text-sm tracking-wide leading-none truncate">CHERY STORE</h1>
+                    <span class="text-[9px] font-semibold bg-emerald-500 text-white px-1.5 py-0.5 rounded border border-black">Official Store</span>
+                </div>
+            </div>
+            <div class="px-2 py-1 rounded-lg bg-pink-50 dark:bg-slate-800 border-2 border-black dark:border-pink-500 text-[10px] sm:text-xs font-extrabold text-pink-600 dark:text-pink-300 shrink-0">
+                Saldo: <span id="headerSaldo">Rp 0</span>
+            </div>
+        </div>
+
+        <div class="flex items-center gap-1.5 shrink-0">
+            <button onclick="openRoute('admin')" id="headerAdminBtn" class="hidden w-9 h-9 neob-box bg-purple-600 text-white rounded-lg flex items-center justify-center text-sm font-bold" title="Admin Accept">
+                <i class="fa-solid fa-shield-halved"></i>
+            </button>
+            <button onclick="openRoute('privat')" class="w-9 h-9 neob-box bg-indigo-500 text-white rounded-lg flex items-center justify-center text-sm font-bold" title="CS Privat">
+                <i class="fa-solid fa-headset"></i>
+            </button>
+            <button onclick="openNotifications()" class="relative w-9 h-9 neob-box bg-white dark:bg-slate-800 rounded-lg flex items-center justify-center text-sm font-bold">
+                <i class="fa-solid fa-bell"></i>
+                <span id="notifBadge" class="absolute -top-1 -right-1 w-4 h-4 bg-red-500 text-white text-[9px] rounded-full flex items-center justify-center font-bold hidden">0</span>
+            </button>
+            <button onclick="toggleTheme()" class="w-9 h-9 neob-box bg-slate-200 dark:bg-slate-800 rounded-lg flex items-center justify-center text-sm font-bold">
+                <i id="themeIcon" class="fa-solid fa-moon"></i>
+            </button>
+            <button onclick="openChatRoom()" class="relative px-2.5 h-9 neob-box bg-emerald-400 text-black rounded-lg flex items-center gap-1 text-xs font-bold">
+                <i class="fa-brands fa-whatsapp text-sm"></i>
+                <span class="hidden sm:inline">CS Bot</span>
+                <span id="chatBadge" class="absolute -top-1 -right-1 w-4 h-4 bg-red-500 text-white text-[9px] rounded-full flex items-center justify-center font-bold hidden">0</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- SIDEBAR MENU -->
+    <div id="sidebarOverlay" onclick="toggleSidebar()" class="fixed inset-0 bg-black/50 z-50 hidden backdrop-blur-sm"></div>
+    <aside id="sidebar" class="fixed top-0 left-0 bottom-0 w-72 bg-white dark:bg-slate-900 border-r-4 border-black dark:border-pink-500 z-50 transform -translate-x-full transition-transform duration-300 flex flex-col justify-between p-4 overflow-y-auto">
+        <div class="space-y-4">
+            <div class="flex items-center justify-between border-b-2 border-black dark:border-slate-700 pb-3">
+                <div class="flex items-center gap-2">
+                    <img id="sidebarDevAvatar" src="https://u.pone.rs/osaljtnq.jpg" class="w-10 h-10 rounded-full border-2 border-black dark:border-pink-500 object-cover">
+                    <div>
+                        <h2 id="sidebarUserName" class="font-extrabold text-sm">Tamu</h2>
+                        <span id="sidebarUserStatus" class="text-[10px] text-slate-500 dark:text-slate-400">Belum Login</span>
+                    </div>
+                </div>
+                <button onclick="toggleSidebar()" class="w-8 h-8 neob-box bg-red-400 rounded flex items-center justify-center font-bold text-xs"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+
+            <nav class="space-y-1.5 text-xs font-bold">
+                <button onclick="openRoute('store');toggleSidebar()" class="w-full flex items-center gap-3 p-2.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-pink-300 dark:hover:bg-pink-700 transition border border-black dark:border-slate-700"><i class="fa-solid fa-house w-5"></i> Store</button>
+                <button type="button" disabled aria-disabled="true" class="w-full flex items-center justify-between gap-3 p-2.5 rounded-lg bg-slate-200 dark:bg-slate-800/70 opacity-65 cursor-not-allowed border border-black dark:border-slate-700"><span class="flex items-center gap-3"><i class="fa-solid fa-wand-magic-sparkles w-5"></i> All Preset</span><span class="text-[9px] px-1.5 py-0.5 rounded bg-amber-300 text-black font-extrabold">COMING SOON</span></button>
+                <button onclick="openRoute('room');toggleSidebar()" class="w-full flex items-center gap-3 p-2.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-pink-300 dark:hover:bg-pink-700 transition border border-black dark:border-slate-700"><i class="fa-solid fa-comments w-5"></i> Room Chat Public</button>
+                <button onclick="openRoute('privat');toggleSidebar()" class="w-full flex items-center gap-3 p-2.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-pink-300 dark:hover:bg-pink-700 transition border border-black dark:border-slate-700"><i class="fa-solid fa-headset w-5"></i> CS Privat</button>
+                <button onclick="openRoute('deposit');toggleSidebar()" class="w-full flex items-center gap-3 p-2.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-pink-300 dark:hover:bg-pink-700 transition border border-black dark:border-slate-700"><i class="fa-solid fa-wallet w-5"></i> Deposit</button>
+                <button onclick="openRoute('cv');toggleSidebar()" class="w-full flex items-center gap-3 p-2.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-pink-300 dark:hover:bg-pink-700 transition border border-black dark:border-slate-700"><i class="fa-solid fa-repeat w-5"></i> Jasa CV All Payment</button>
+                <button onclick="openRoute('widraw');toggleSidebar()" class="w-full flex items-center gap-3 p-2.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-pink-300 dark:hover:bg-pink-700 transition border border-black dark:border-slate-700"><i class="fa-solid fa-money-bill-transfer w-5"></i> Penarikan</button>
+                <button onclick="openRoute('profile');toggleSidebar()" class="w-full flex items-center gap-3 p-2.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-pink-300 dark:hover:bg-pink-700 transition border border-black dark:border-slate-700"><i class="fa-solid fa-user-pen w-5"></i> Profil</button>
+                <a href="#developer" onclick="toggleSidebar()" class="flex items-center gap-3 p-2.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-pink-300 dark:hover:bg-pink-700 transition border border-black dark:border-slate-700"><i class="fa-solid fa-id-card w-5"></i> Kontak & Pembayaran</a>
+            </nav>
+        </div>
+
+        <div class="space-y-2 pt-4 border-t-2 border-black dark:border-slate-700">
+            <button onclick="openAuthModal()" id="authBtn" class="w-full py-2.5 neob-box bg-pink-500 text-white rounded-lg text-xs font-bold flex items-center justify-center gap-2">
+                <i class="fa-solid fa-user-plus"></i> Login / Register Akun
+            </button>
+            <button onclick="openAdminLoginModal()" class="w-full py-2.5 neob-box bg-purple-600 text-white rounded-lg text-xs font-bold flex items-center justify-center gap-2">
+                <i class="fa-solid fa-shield-halved"></i> Login Admin Panel
+            </button>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT CONTAINER -->
+    <main class="w-full p-3 sm:p-4 space-y-5 max-w-6xl mx-auto" id="home">
+
+        <!-- VIEW: STORE -->
+        <section id="view-store" class="space-y-5">
+            <!-- BANNER / HERO SECTION -->
+            <div class="neob-box bg-gradient-to-r from-pink-500 to-purple-600 text-white rounded-2xl p-5 space-y-3 relative overflow-hidden">
+                <div class="absolute -right-4 -bottom-6 opacity-20 text-9xl font-extrabold">CHERY</div>
+                <div class="inline-block bg-yellow-400 text-black text-[10px] font-extrabold px-2.5 py-1 rounded-full border-2 border-black">
+                    𖤐 CHERYVL STORE - 2027
+                </div>
+                <h2 class="text-xl font-extrabold tracking-tight">Jasa Penambah Engagement Sosial Media</h2>
+                <p class="text-xs text-pink-100 leading-relaxed">
+                    Mau ningkatin followers, likes, views, atau interaksi akunmu? Semuanya tersedia di CheryvL Store! Melayani berbagai kebutuhan sosial media dengan proses pemesanan mudah dan praktis.
+                </p>
+            </div>
+
+            <!-- SECTION: KATALOG LAYANAN SOSMED -->
+            <div id="products" class="space-y-4 pt-2">
+                <div class="flex items-center justify-between">
+                    <h3 class="font-extrabold text-sm uppercase tracking-wider flex items-center gap-2">
+                        <i class="fa-solid fa-fire text-pink-500"></i> Daftar Produk & Harga
+                    </h3>
+                    <span class="text-[10px] bg-yellow-400 text-black px-2 py-0.5 rounded font-extrabold border border-black">Instant & Aman</span>
+                </div>
+
+                <!-- Tabs Kategori Sosmed -->
+                <div class="flex gap-2 overflow-x-auto pb-2 scrollbar-none text-xs font-bold">
+                    <button onclick="filterCategory('all')" id="cat-all" class="cat-btn px-3 py-1.5 neob-box bg-pink-500 text-white rounded-lg whitespace-nowrap">Semua</button>
+                    <button onclick="filterCategory('instagram')" id="cat-instagram" class="cat-btn px-3 py-1.5 neob-box bg-white dark:bg-slate-900 rounded-lg whitespace-nowrap"><i class="fa-brands fa-instagram"></i> Instagram</button>
+                    <button onclick="filterCategory('tiktok')" id="cat-tiktok" class="cat-btn px-3 py-1.5 neob-box bg-white dark:bg-slate-900 rounded-lg whitespace-nowrap"><i class="fa-brands fa-tiktok"></i> TikTok</button>
+                    <button onclick="filterCategory('telegram')" id="cat-telegram" class="cat-btn px-3 py-1.5 neob-box bg-white dark:bg-slate-900 rounded-lg whitespace-nowrap"><i class="fa-brands fa-telegram"></i> Telegram</button>
+                    <button onclick="filterCategory('whatsapp')" id="cat-whatsapp" class="cat-btn px-3 py-1.5 neob-box bg-white dark:bg-slate-900 rounded-lg whitespace-nowrap"><i class="fa-brands fa-whatsapp"></i> WhatsApp</button>
+                </div>
+
+                <!-- Grid Produk 3 Kolom Berjejer -->
+                <div id="productGrid" class="grid grid-cols-3 gap-2 sm:gap-3">
+                    <!-- Rendered by JS -->
+                </div>
+            </div>
+
+            <!-- SECTION: PROFIL DEVELOPER & KONTAK -->
+            <div id="developer" class="neob-box bg-white dark:bg-slate-900 rounded-2xl p-4 space-y-4">
+                <h3 class="font-extrabold text-sm uppercase tracking-wider flex items-center gap-2">
+                    <i class="fa-solid fa-headset text-purple-500"></i> Informasi Pembayaran & Admin
+                </h3>
+                <div class="bg-slate-100 dark:bg-slate-800 p-3 rounded-xl border border-black dark:border-slate-700 text-xs space-y-2">
+                    <div><b>No Admin / WhatsApp:</b> 085864046491</div>
+                    <div><b>No Payment DANA:</b> <span id="infoDana">085864046491</span></div>
+                    <div class="text-[11px] text-slate-500 dark:text-slate-400">Jika akun DANA/aplikasi payment kamu belum premium, silakan chat manual ke admin untuk meminta alternatif pembayaran lain atau kirim bukti transfer langsung ke CS Bot.</div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2 text-xs font-bold pt-2">
+                    <a href="https://wa.me/6285864046491" target="_blank" class="p-2.5 neob-box bg-emerald-500 text-white rounded-lg flex items-center justify-center gap-2">
+                        <i class="fa-brands fa-whatsapp text-base"></i> Chat WhatsApp Admin
+                    </a>
+                    <a href="https://whatsapp.com/channel/0029VbAgNhSJJhzUgGTfIr3g" target="_blank" class="p-2.5 neob-box bg-emerald-700 text-white rounded-lg flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-bullhorn text-base"></i> Saluran WhatsApp
+                    </a>
+                </div>
+                <div class="text-center font-extrabold text-xs text-pink-500 pt-2">
+                    CHERYVL STORE — YOUR SOCIAL MEDIA, YOUR STYLE.
+                </div>
+            </div>
+        </section>
+
+        <!-- VIEW: ALL PRESET (/presetam) - COMING SOON -->
+        <section id="view-presetam" class="hidden space-y-4">
+            <div class="neob-box bg-gradient-to-r from-fuchsia-600 to-pink-500 text-white rounded-2xl p-4 flex flex-wrap items-center justify-between gap-2">
+                <div>
+                    <div class="text-[10px] font-extrabold bg-yellow-300 text-black inline-block px-2 py-0.5 rounded border border-black mb-1">COMING SOON</div>
+                    <h3 class="font-extrabold text-base">All Preset</h3>
+                    <p class="text-[11px] text-pink-100">Fitur All Preset masih Coming Soon, tampilan tetap ditampilkan dan tombol dikunci.</p>
+                </div>
+                <button onclick="openRoute('store')" class="px-3 py-1.5 neob-box bg-slate-900 text-white rounded-lg text-xs font-bold">Kembali ke Store</button>
+            </div>
+
+            <div id="presetBannerAlert" class="hidden neob-box bg-amber-300 text-black rounded-xl p-3 text-xs font-extrabold"></div>
+
+            <!-- Grid 2 kolom ke samping sampai ke bawah -->
+            <div id="presetGrid" class="grid grid-cols-2 gap-2.5 sm:gap-3"></div>
+        </section>
+
+        <!-- VIEW: ROOM CHAT PUBLIC -->
+        <section id="view-room" class="hidden space-y-3">
+            <div class="neob-box bg-white dark:bg-slate-900 rounded-2xl p-3 flex flex-wrap items-center justify-between gap-2">
+                <div>
+                    <h3 class="font-extrabold text-sm">Room Chat: <span id="roomNameLbl">public</span></h3>
+                    <div class="text-[11px] text-emerald-500 font-bold">Member Online: <span id="roomOnlineLbl">0</span></div>
+                </div>
+                <div class="flex items-center gap-1.5">
+                    <input id="roomInviteLink" readonly class="bg-slate-100 dark:bg-slate-800 border border-black rounded-lg px-2 py-1 text-[11px] w-44 sm:w-64">
+                    <button onclick="copyRoomLink()" class="px-3 py-1.5 neob-box bg-pink-500 text-white rounded-lg text-xs font-bold">Salin Tautan</button>
+                </div>
+            </div>
+            <div id="roomChatBox" class="neob-box bg-white dark:bg-slate-900 rounded-2xl p-3 h-[62vh] overflow-y-auto space-y-2 text-xs"></div>
+            <div class="flex gap-2">
+                <input id="roomChatInput" placeholder="Ketik pesan di room chat..." class="flex-1 bg-white dark:bg-slate-900 border-2 border-black rounded-xl px-3 py-2 text-xs" onkeypress="if(event.key==='Enter') sendRoomMessage()">
+                <button onclick="sendRoomMessage()" class="px-4 py-2 neob-box bg-pink-500 text-white rounded-xl text-xs font-extrabold">Kirim</button>
+            </div>
+        </section>
+
+        <!-- VIEW: PRIVAT CS -->
+        <section id="view-privat" class="hidden space-y-3">
+            <div class="neob-box bg-white dark:bg-slate-900 rounded-2xl p-3 flex items-center justify-between">
+                <h3 class="font-extrabold text-sm">CS Privat (DM Admin)</h3>
+                <button onclick="openRoute('store')" class="px-3 py-1 neob-box bg-slate-200 dark:bg-slate-800 rounded-lg text-xs font-bold">Kembali</button>
+            </div>
+            <div id="privatChatBox" class="neob-box bg-white dark:bg-slate-900 rounded-2xl p-3 h-[58vh] overflow-y-auto space-y-2 text-xs"></div>
+            <div class="flex gap-2">
+                <input id="privatChatInput" placeholder="Tanya admin / kirim kendala..." class="flex-1 bg-white dark:bg-slate-900 border-2 border-black rounded-xl px-3 py-2 text-xs" onkeypress="if(event.key==='Enter') sendPrivatMessage()">
+                <button onclick="sendPrivatMessage()" class="px-4 py-2 neob-box bg-emerald-500 text-white rounded-xl text-xs font-extrabold">Kirim</button>
+            </div>
+        </section>
+
+        <!-- VIEW: DEPOSIT -->
+        <section id="view-deposit" class="hidden max-w-md mx-auto">
+            <div class="neob-box bg-white dark:bg-slate-900 rounded-2xl p-4 space-y-3 text-xs">
+                <h3 class="font-extrabold text-sm">Deposit Saldo (Min 10K - Max 1JT)</h3>
+                <input id="depAmount" type="number" min="10000" max="1000000" placeholder="Nominal (10000 - 1000000)" class="w-full bg-slate-100 dark:bg-slate-800 border-2 border-black rounded-lg p-2.5">
+                <img src="/api/qris" onerror="this.src='https://files.catbox.moe/7pd53n.jpg'" alt="QRIS" class="w-52 h-52 mx-auto rounded-xl border-2 border-black bg-white p-1 object-contain">
+                <input id="depProof" type="file" accept="image/*" class="w-full text-[11px]">
+                <button onclick="submitDeposit()" class="w-full py-2.5 neob-box bg-pink-500 text-white font-extrabold rounded-lg">Kirim Deposit</button>
+            </div>
+        </section>
+
+        <!-- VIEW: CV ALL PAYMENT -->
+        <section id="view-cv" class="hidden max-w-md mx-auto">
+            <div class="neob-box bg-white dark:bg-slate-900 rounded-2xl p-4 space-y-3 text-xs">
+                <h3 class="font-extrabold text-sm">Jasa CV All Payment</h3>
+                <select id="cvMethod" class="w-full bg-slate-100 dark:bg-slate-800 border-2 border-black rounded-lg p-2.5">
+                    <option value="dana">DANA</option>
+                    <option value="gopay">GoPay</option>
+                    <option value="shopeepay">ShopeePay</option>
+                </select>
+                <input id="cvAmount" type="number" min="5000" placeholder="Nominal yang ingin di-CV" class="w-full bg-slate-100 dark:bg-slate-800 border-2 border-black rounded-lg p-2.5">
+                <img src="/api/qris" onerror="this.src='https://files.catbox.moe/7pd53n.jpg'" alt="QRIS CV" class="w-52 h-52 mx-auto rounded-xl border-2 border-black bg-white p-1 object-contain">
+                <button onclick="submitCv()" class="w-full py-2.5 neob-box bg-amber-400 text-black font-extrabold rounded-lg">Konfirmasi Sudah TF CV</button>
+            </div>
+        </section>
+
+        <!-- VIEW: WIDRAW -->
+        <section id="view-widraw" class="hidden max-w-md mx-auto">
+            <div class="neob-box bg-white dark:bg-slate-900 rounded-2xl p-4 space-y-3 text-xs">
+                <h3 class="font-extrabold text-sm">Penarikan Saldo (Min 5K • 1x/Hari)</h3>
+                <div id="wdProofList" class="bg-slate-100 dark:bg-slate-800 border border-black rounded-lg p-2.5 text-[11px] space-y-1">Memuat bukti deposit...</div>
+                <input id="wdAmount" type="number" min="5000" placeholder="Nominal penarikan (min 5000)" class="w-full bg-slate-100 dark:bg-slate-800 border-2 border-black rounded-lg p-2.5">
+                <select id="wdDest" class="w-full bg-slate-100 dark:bg-slate-800 border-2 border-black rounded-lg p-2.5">
+                    <option value="dana">DANA (Biaya Admin Rp 0)</option>
+                    <option value="gopay">GoPay (Biaya Admin Rp 1.000)</option>
+                    <option value="shopeepay">ShopeePay (Biaya Admin Rp 1.000)</option>
+                    <option value="bank">Bank (Biaya Admin Rp 3.000)</option>
+                </select>
+                <input id="wdNumber" placeholder="No DANA / Tujuan" class="w-full bg-slate-100 dark:bg-slate-800 border-2 border-black rounded-lg p-2.5">
+                <input id="wdHolder" placeholder="Nama Pemilik" class="w-full bg-slate-100 dark:bg-slate-800 border-2 border-black rounded-lg p-2.5">
+                <div class="text-[11px] text-red-500 font-bold">Pastikan no dan nama benar-benar sesuai! Jika salah tidak bisa di-refund dan admin tidak bertanggung jawab.</div>
+                <button onclick="submitWithdraw()" class="w-full py-2.5 neob-box bg-emerald-500 text-white font-extrabold rounded-lg">Ajukan Penarikan</button>
+            </div>
+        </section>
+
+        <!-- VIEW: PROFIL -->
+        <section id="view-profile" class="hidden max-w-md mx-auto">
+            <div class="neob-box bg-white dark:bg-slate-900 rounded-2xl p-4 space-y-3 text-xs">
+                <h3 class="font-extrabold text-sm">Edit Profil (Hanya Nama & PP)</h3>
+                <input id="profName" placeholder="Nama baru" class="w-full bg-slate-100 dark:bg-slate-800 border-2 border-black rounded-lg p-2.5">
+                <input id="profAvatar" placeholder="URL Foto Profil (PP)" class="w-full bg-slate-100 dark:bg-slate-800 border-2 border-black rounded-lg p-2.5">
+                <input id="profEmailLocked" disabled class="w-full bg-slate-200 dark:bg-slate-950 border border-slate-500 rounded-lg p-2.5 text-slate-500">
+                <input id="profIdLocked" disabled class="w-full bg-slate-200 dark:bg-slate-950 border border-slate-500 rounded-lg p-2.5 text-slate-500">
+                <button onclick="saveProfile()" class="w-full py-2.5 neob-box bg-pink-500 text-white font-extrabold rounded-lg">Simpan Nama & PP</button>
+            </div>
+        </section>
+
+        <!-- VIEW: ADMIN PANEL -->
+        <section id="view-admin" class="hidden space-y-4">
+            <div class="neob-box bg-white dark:bg-slate-900 rounded-2xl p-4 flex items-center justify-between">
+                <h3 class="font-extrabold text-sm text-purple-500">CheryvL Admin Panel</h3>
+                <button onclick="openRoute('store')" class="px-3 py-1.5 neob-box bg-red-500 text-white rounded-lg text-xs font-bold">Kembali</button>
+            </div>
+            <div class="grid grid-cols-2 gap-2 text-xs font-bold">
+                <button onclick="switchAdminTab('orders')" id="admTab-orders" class="p-2.5 neob-box bg-purple-600 text-white rounded-xl text-center">Pesanan Masuk (<span id="admOrderCount">0</span>)</button>
+                <button onclick="switchAdminTab('chats')" id="admTab-chats" class="p-2.5 neob-box bg-white dark:bg-slate-900 rounded-xl text-center">Chat CS User (<span id="admChatCount">0</span>)</button>
+            </div>
+            <div id="admContent-orders" class="neob-box bg-white dark:bg-slate-900 rounded-2xl p-4 space-y-3 text-xs">
+                <div id="adminOrdersList" class="space-y-3"></div>
+            </div>
+            <div id="admContent-chats" class="neob-box bg-white dark:bg-slate-900 rounded-2xl p-4 space-y-3 text-xs hidden">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                    <div id="adminChatContacts" class="space-y-2 max-h-80 overflow-y-auto border-r border-slate-700 pr-2"></div>
+                    <div class="md:col-span-2 flex flex-col h-80 bg-slate-100 dark:bg-slate-800 border-2 border-black rounded-xl p-3">
+                        <div id="adminActiveChatHeader" class="font-bold pb-2 border-b border-slate-400">Pilih user untuk membalas</div>
+                        <div id="adminChatMessages" class="flex-1 overflow-y-auto space-y-2 py-2"></div>
+                        <div class="flex gap-2 pt-2">
+                            <input id="adminChatInput" placeholder="Ketik balasan..." class="flex-1 bg-white dark:bg-slate-900 border border-slate-400 px-3 py-2 rounded-lg">
+                            <button onclick="sendAdminChat()" class="px-4 py-2 neob-box bg-emerald-500 text-white rounded-lg font-bold">Kirim</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ================= MODALS ================= -->
+
+    <!-- 1. AUTH MODAL -->
+    <div id="authModal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden flex items-center justify-center p-4">
+        <div class="neob-box bg-white dark:bg-slate-900 max-w-sm w-full rounded-2xl p-5 space-y-4">
+            <div class="flex justify-between items-center border-b-2 border-black dark:border-slate-700 pb-3">
+                <h3 id="authModalTitle" class="font-extrabold text-sm uppercase">Login Akun User</h3>
+                <button onclick="closeAuthModal()" class="w-7 h-7 neob-box bg-red-400 rounded flex items-center justify-center font-bold text-xs"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="space-y-3 text-xs">
+                <div>
+                    <label class="font-bold block mb-1">Username</label>
+                    <input type="text" id="authUsername" placeholder="Masukkan username..." class="w-full bg-slate-100 dark:bg-slate-800 border-2 border-black dark:border-slate-700 p-2.5 rounded-lg">
+                </div>
+                <div>
+                    <label class="font-bold block mb-1">Email / Kontak</label>
+                    <input type="text" id="authEmail" placeholder="email atau no hp..." class="w-full bg-slate-100 dark:bg-slate-800 border-2 border-black dark:border-slate-700 p-2.5 rounded-lg">
+                </div>
+                <div>
+                    <label class="font-bold block mb-1">Password</label>
+                    <input type="password" id="authPassword" placeholder="••••••••" class="w-full bg-slate-100 dark:bg-slate-800 border-2 border-black dark:border-slate-700 p-2.5 rounded-lg">
+                </div>
+                <button onclick="submitAuth()" class="w-full py-3 neob-box bg-pink-500 text-white font-extrabold rounded-lg">Masuk / Daftar</button>
+                <div class="text-center">
+                    <button onclick="toggleAuthMode()" id="authSwitchText" class="text-pink-500 underline font-bold">Belum punya akun? Daftar disini</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. ADMIN LOGIN MODAL -->
+    <div id="adminLoginModal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden flex items-center justify-center p-4">
+        <div class="neob-box bg-white dark:bg-slate-900 max-w-sm w-full rounded-2xl p-5 space-y-4">
+            <div class="flex justify-between items-center border-b-2 border-black dark:border-slate-700 pb-3">
+                <h3 class="font-extrabold text-sm uppercase text-purple-500"><i class="fa-solid fa-shield-halved"></i> Login Admin Panel</h3>
+                <button onclick="closeAdminLoginModal()" class="w-7 h-7 neob-box bg-red-400 rounded flex items-center justify-center font-bold text-xs"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="space-y-3 text-xs">
+                <div>
+                    <label class="font-bold block mb-1">Username Admin</label>
+                    <input type="text" id="adminUser" placeholder="CheryvL" class="w-full bg-slate-100 dark:bg-slate-800 border-2 border-black dark:border-slate-700 p-2.5 rounded-lg">
+                </div>
+                <div>
+                    <label class="font-bold block mb-1">Password Admin</label>
+                    <input type="password" id="adminPass" placeholder="••••••••" class="w-full bg-slate-100 dark:bg-slate-800 border-2 border-black dark:border-slate-700 p-2.5 rounded-lg">
+                </div>
+                <button onclick="submitAdminLogin()" class="w-full py-3 neob-box bg-purple-600 text-white font-extrabold rounded-lg">Login Admin</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. CHECKOUT MODAL (TAMPILAN & PENDING TETAP DIPERTAHANKAN + QRIS / DANA / SALDO) -->
+    <div id="checkoutModal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden flex items-center justify-center p-4">
+        <div class="neob-box bg-white dark:bg-slate-900 max-w-sm w-full rounded-2xl p-5 space-y-4 max-h-[92vh] overflow-y-auto">
+            <div class="flex justify-between items-center border-b-2 border-black dark:border-slate-700 pb-3">
+                <h3 id="checkoutTitle" class="font-extrabold text-sm uppercase">Konfirmasi Pembayaran</h3>
+                <button onclick="closeCheckoutModal()" class="w-7 h-7 neob-box bg-red-400 rounded flex items-center justify-center font-bold text-xs"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="space-y-3 text-xs">
+                <div class="bg-slate-100 dark:bg-slate-800 p-3 rounded-xl border border-black dark:border-slate-700 space-y-1">
+                    <div class="flex justify-between font-bold"><span id="coProductName">Produk</span><span id="coProductPrice">Rp 0</span></div>
+                    <div class="pt-2">
+                        <label class="block font-bold mb-1">Target Link / Username Akun:</label>
+                        <input type="text" id="coTargetLink" placeholder="https://instagram.com/username..." class="w-full bg-white dark:bg-slate-900 border border-slate-400 p-2 rounded text-xs">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-3 gap-1.5 font-bold">
+                    <button type="button" onclick="setPayMethod('dana')" id="pm-dana" class="py-2 neob-box bg-pink-500 text-white rounded-lg">No DANA</button>
+                    <button type="button" onclick="setPayMethod('qris')" id="pm-qris" class="py-2 neob-box bg-white dark:bg-slate-800 rounded-lg">QRIS</button>
+                    <button type="button" onclick="setPayMethod('saldo')" id="pm-saldo" class="py-2 neob-box bg-white dark:bg-slate-800 rounded-lg">Saldo</button>
+                </div>
+
+                <div id="payDanaBox" class="bg-pink-50 dark:bg-slate-800 p-3 rounded-xl border-2 border-black text-center space-y-1">
+                    <p class="font-extrabold text-pink-600">Transfer ke No DANA:</p>
+                    <p class="text-sm font-black tracking-wider">085864046491</p>
+                    <p class="text-[10px] text-slate-500">Belum punya DANA / Akun belum premium? Hubungi CS Bot untuk minta payment manual.</p>
+                </div>
+
+                <div id="payQrisBox" class="hidden bg-pink-50 dark:bg-slate-800 p-3 rounded-xl border-2 border-black text-center space-y-1">
+                    <p class="font-extrabold text-pink-600">Scan QRIS CheryvL Store:</p>
+                    <img src="/api/qris" onerror="this.src='https://files.catbox.moe/7pd53n.jpg'" alt="QRIS" class="w-44 h-44 mx-auto rounded-lg bg-white p-1 object-contain">
+                </div>
+
+                <div id="paySaldoBox" class="hidden bg-emerald-50 dark:bg-slate-800 p-3 rounded-xl border-2 border-black text-center text-[11px] font-bold">
+                    Saldo akun akan otomatis dipotong saat pesanan di-ACC/diproses.
+                </div>
+
+                <div>
+                    <label class="font-bold block mb-1">Upload Bukti Transfer (Screenshot)</label>
+                    <input type="file" id="proofFile" accept="image/*" class="w-full text-xs file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-pink-500 file:text-white cursor-pointer bg-slate-100 dark:bg-slate-800 border border-black dark:border-slate-700 rounded-lg p-1">
+                </div>
+
+                <button onclick="submitOrder()" class="w-full py-3 neob-box bg-emerald-500 text-white font-extrabold rounded-lg">Kirim Pesanan & Bukti TF</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4. USER CHAT ROOM (CS BOT REAL-TIME) -->
+    <div id="chatModal" class="fixed inset-0 z-50 bg-slate-900/90 backdrop-blur-sm hidden flex items-center justify-center p-2 sm:p-4">
+        <div class="neob-box bg-white dark:bg-slate-900 max-w-md w-full h-[85vh] rounded-2xl flex flex-col overflow-hidden">
+            <div class="bg-emerald-600 text-white p-3 flex items-center justify-between border-b-2 border-black">
+                <div class="flex items-center gap-2.5">
+                    <img src="https://files.catbox.moe/5ac9ed.jpg" class="w-9 h-9 rounded-full border border-white object-cover">
+                    <div>
+                        <h4 class="font-extrabold text-xs">CS Bot CheryvL Store</h4>
+                        <span class="text-[10px] text-emerald-200">Online Real-Time • Tanya Payment Manual / Proses</span>
+                    </div>
+                </div>
+                <button onclick="closeChatRoom()" class="w-7 h-7 bg-red-500 text-white rounded-full flex items-center justify-center font-bold text-xs"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+
+            <div id="userChatMessages" class="flex-1 overflow-y-auto p-3 space-y-3 bg-slate-100 dark:bg-slate-950 text-xs"></div>
+
+            <div class="p-3 bg-white dark:bg-slate-900 border-t-2 border-black dark:border-slate-700 flex items-center gap-2">
+                <label class="cursor-pointer p-2 neob-box bg-slate-200 dark:bg-slate-800 rounded-lg text-sm">
+                    <i class="fa-solid fa-image text-emerald-500"></i>
+                    <input type="file" id="chatImageInput" accept="image/*" class="hidden" onchange="sendChatImage(this)">
+                </label>
+                <input type="text" id="userChatInput" placeholder="Ketik pesan atau minta payment manual..." class="flex-1 bg-slate-100 dark:bg-slate-800 border-2 border-black dark:border-slate-700 px-3 py-2 rounded-lg text-xs" onkeypress="if(event.key==='Enter') sendUserChat()">
+                <button onclick="sendUserChat()" class="px-4 py-2 neob-box bg-emerald-500 text-white font-extrabold rounded-lg text-xs"><i class="fa-solid fa-paper-plane"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 5. NOTIFICATIONS MODAL + KUITANSI -->
+    <div id="notifModal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden flex items-center justify-center p-4">
+        <div class="neob-box bg-white dark:bg-slate-900 max-w-md w-full rounded-2xl p-5 space-y-4 max-h-[90vh] overflow-y-auto">
+            <div class="flex justify-between items-center border-b-2 border-black dark:border-slate-700 pb-3">
+                <h3 class="font-extrabold text-sm uppercase">Notifikasi & Status Pesanan</h3>
+                <button onclick="closeNotifications()" class="w-7 h-7 neob-box bg-red-400 rounded flex items-center justify-center font-bold text-xs"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div id="userNotifList" class="space-y-2 text-xs">
+                <div class="text-center py-4 text-slate-400">Belum ada notifikasi</div>
+            </div>
+            <canvas id="receiptCanvas" width="640" height="400" class="hidden w-full rounded-xl border-2 border-black bg-white"></canvas>
+            <a id="downloadReceiptBtn" download="kuitansi-cheryvl-store-2027.png" class="hidden text-center py-2.5 neob-box bg-emerald-500 text-white font-extrabold rounded-lg text-xs">Unduh Kuitansi PNG</a>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        const API = '';
+        const PRESET_COMING_SOON = true;
+        let token = localStorage.getItem('chery_token') || '';
+        let currentUser = JSON.parse(localStorage.getItem('chery_current_user')) || null;
+        let usersDB = JSON.parse(localStorage.getItem('chery_users_db')) || [];
+        let ordersDB = JSON.parse(localStorage.getItem('chery_orders_db')) || [];
+        let chatDB = JSON.parse(localStorage.getItem('chery_chat_db')) || [
+            { sender: 'CS Bot', receiver: 'All', message: 'Halo! Selamat datang di CheryvL Store. Jika aplikasi DANA/payment kamu belum premium, silakan chat di sini untuk minta nomor rekening / alternatif pembayaran manual ke admin ya!', time: '10:00' }
+        ];
+        let roomDB = JSON.parse(localStorage.getItem('chery_room_db')) || [];
+        let currentRoom = new URLSearchParams(location.search).get('room') || 'public';
+
+        let currentSelectedProduct = null;
+        let selectedPayMethod = 'dana';
+        let activeAdminChatUser = null;
+        let isRegisterMode = true;
+
+        // KATALOG PRODUK LENGKAP ASLI KAMU
+        let productsList = [
+            // INSTAGRAM
+            { id: 'ig1', cat: 'instagram', name: '[Followers IG MIX]', price: 9000, desc: 'Jumlah: 100 Followers', kind: 'suntik' },
+            { id: 'ig2', cat: 'instagram', name: '[Followers IG MIX]', price: 15000, desc: 'Jumlah: 200 Followers', kind: 'suntik' },
+            { id: 'ig3', cat: 'instagram', name: '[Followers IG MIX]', price: 59000, desc: 'Jumlah: 1.000 Followers', kind: 'suntik' },
+            { id: 'ig4', cat: 'instagram', name: '[Followers IG INDO REAL ACCOUNT]', price: 15000, desc: 'Jumlah: 100 Followers', kind: 'suntik' },
+            { id: 'ig5', cat: 'instagram', name: '[Followers IG INDO REAL ACCOUNT]', price: 24000, desc: 'Jumlah: 200 Followers', kind: 'suntik' },
+            { id: 'ig6', cat: 'instagram', name: '[Followers IG INDO REAL ACCOUNT]', price: 85000, desc: 'Jumlah: 1.000 Followers', kind: 'suntik' },
+            { id: 'ig7', cat: 'instagram', name: '[Likes IG INDO REAL ACCOUNT]', price: 9000, desc: 'Jumlah: 100 Likes', kind: 'suntik' },
+            { id: 'ig8', cat: 'instagram', name: '[Likes IG INDO REAL ACCOUNT]', price: 17000, desc: 'Jumlah: 200 Likes', kind: 'suntik' },
+            { id: 'ig9', cat: 'instagram', name: '[Likes IG INDO REAL ACCOUNT]', price: 60000, desc: 'Jumlah: 1.000 Likes', kind: 'suntik' },
+            { id: 'ig10', cat: 'instagram', name: '[Likes IG MIX]', price: 4000, desc: 'Jumlah: 100 Likes', kind: 'suntik' },
+            { id: 'ig11', cat: 'instagram', name: '[Likes IG MIX]', price: 7500, desc: 'Jumlah: 200 Likes', kind: 'suntik' },
+            { id: 'ig12', cat: 'instagram', name: '[Likes IG MIX]', price: 20000, desc: 'Jumlah: 1.000 Likes', kind: 'suntik' },
+            { id: 'ig13', cat: 'instagram', name: '[Views IG]', price: 4000, desc: 'Jumlah: 1.000 Views', kind: 'suntik' },
+            { id: 'ig14', cat: 'instagram', name: '[Views IG]', price: 7000, desc: 'Jumlah: 2.000 Views', kind: 'suntik' },
+            { id: 'ig15', cat: 'instagram', name: '[Views IG]', price: 25000, desc: 'Jumlah: 10.000 Views', kind: 'suntik' },
+
+            // TIKTOK
+            { id: 'tt1', cat: 'tiktok', name: '[Followers SLOW]', price: 9000, desc: 'Jumlah: 100 Followers', kind: 'suntik' },
+            { id: 'tt2', cat: 'tiktok', name: '[Followers SLOW]', price: 13000, desc: 'Jumlah: 200 Followers', kind: 'suntik' },
+            { id: 'tt3', cat: 'tiktok', name: '[Followers SLOW]', price: 35000, desc: 'Jumlah: 1.000 Followers', kind: 'suntik' },
+            { id: 'tt4', cat: 'tiktok', name: '[Followers FAST]', price: 13500, desc: 'Jumlah: 100 Followers', kind: 'suntik' },
+            { id: 'tt5', cat: 'tiktok', name: '[Followers FAST]', price: 19500, desc: 'Jumlah: 200 Followers', kind: 'suntik' },
+            { id: 'tt6', cat: 'tiktok', name: '[Followers FAST]', price: 50000, desc: 'Jumlah: 1.000 Followers', kind: 'suntik' },
+            { id: 'tt7', cat: 'tiktok', name: '[Followers REAL INDO]', price: 20000, desc: 'Jumlah: 100 Followers', kind: 'suntik' },
+            { id: 'tt8', cat: 'tiktok', name: '[Followers REAL INDO]', price: 38000, desc: 'Jumlah: 200 Followers', kind: 'suntik' },
+            { id: 'tt9', cat: 'tiktok', name: '[Followers REAL INDO]', price: 150000, desc: 'Jumlah: 1.000 Followers', kind: 'suntik' },
+            { id: 'tt10', cat: 'tiktok', name: '[Likes TikTok]', price: 3000, desc: 'Jumlah: 100 Likes', kind: 'suntik' },
+            { id: 'tt11', cat: 'tiktok', name: '[Likes TikTok]', price: 5500, desc: 'Jumlah: 200 Likes', kind: 'suntik' },
+            { id: 'tt12', cat: 'tiktok', name: '[Likes TikTok]', price: 20000, desc: 'Jumlah: 1.000 Likes', kind: 'suntik' },
+            { id: 'tt13', cat: 'tiktok', name: '[Views TikTok]', price: 2000, desc: 'Jumlah: 1.000 Views', kind: 'suntik' },
+            { id: 'tt14', cat: 'tiktok', name: '[Views TikTok]', price: 3000, desc: 'Jumlah: 2.000 Views', kind: 'suntik' },
+            { id: 'tt15', cat: 'tiktok', name: '[Views TikTok]', price: 8000, desc: 'Jumlah: 10.000 Views', kind: 'suntik' },
+            { id: 'tt16', cat: 'tiktok', name: '[Saves TikTok]', price: 2000, desc: 'Jumlah: 100 Saves', kind: 'suntik' },
+            { id: 'tt17', cat: 'tiktok', name: '[Saves TikTok]', price: 3500, desc: 'Jumlah: 200 Saves', kind: 'suntik' },
+            { id: 'tt18', cat: 'tiktok', name: '[Saves TikTok]', price: 13000, desc: 'Jumlah: 1.000 Saves', kind: 'suntik' },
+
+            // TELEGRAM
+            { id: 'tg1', cat: 'telegram', name: '[Member Channel / Grup Garansi 30 Hari]', price: 5000, desc: 'Jumlah: 100 Member', kind: 'suntik' },
+            { id: 'tg2', cat: 'telegram', name: '[Member Channel / Grup Garansi 30 Hari]', price: 10000, desc: 'Jumlah: 200 Member', kind: 'suntik' },
+            { id: 'tg3', cat: 'telegram', name: '[Member Channel / Grup Garansi 30 Hari]', price: 35000, desc: 'Jumlah: 1.000 Member', kind: 'suntik' },
+            { id: 'tg4', cat: 'telegram', name: '[Member Channel / Grup Garansi 1 Tahun]', price: 30000, desc: 'Jumlah: 500 Member', kind: 'suntik' },
+            { id: 'tg5', cat: 'telegram', name: '[Member Channel / Grup Garansi 1 Tahun]', price: 50000, desc: 'Jumlah: 1.000 Member', kind: 'suntik' },
+            { id: 'tg6', cat: 'telegram', name: '[Views Channel Telegram]', price: 3000, desc: 'Jumlah: 500 Views', kind: 'suntik' },
+            { id: 'tg7', cat: 'telegram', name: '[Views Channel Telegram]', price: 5000, desc: 'Jumlah: 1.000 Views', kind: 'suntik' },
+            { id: 'tg8', cat: 'telegram', name: '[Reaction Channel Telegram]', price: 3000, desc: 'Jumlah: 100 Reaction', kind: 'suntik' },
+            { id: 'tg9', cat: 'telegram', name: '[Reaction Channel Telegram]', price: 6000, desc: 'Jumlah: 200 Reaction', kind: 'suntik' },
+            { id: 'tg10', cat: 'telegram', name: '[Reaction Channel Telegram]', price: 25000, desc: 'Jumlah: 1.000 Reaction', kind: 'suntik' },
+
+            // WHATSAPP
+            { id: 'wa1', cat: 'whatsapp', name: '[Member Saluran WhatsApp]', price: 9000, desc: 'Jumlah: 100 Member', kind: 'suntik' },
+            { id: 'wa2', cat: 'whatsapp', name: '[Member Saluran WhatsApp]', price: 18000, desc: 'Jumlah: 200 Member', kind: 'suntik' },
+            { id: 'wa3', cat: 'whatsapp', name: '[Member Saluran WhatsApp]', price: 70000, desc: 'Jumlah: 1.000 Member', kind: 'suntik' },
+            { id: 'wa4', cat: 'whatsapp', name: '[Reaction Saluran WhatsApp]', price: 5000, desc: 'Jumlah: 100 Reaction', kind: 'suntik' },
+            { id: 'wa5', cat: 'whatsapp', name: '[Reaction Saluran WhatsApp]', price: 10000, desc: 'Jumlah: 200 Reaction', kind: 'suntik' },
+            { id: 'wa6', cat: 'whatsapp', name: '[Reaction Saluran WhatsApp]', price: 35000, desc: 'Jumlah: 1.000 Reaction', kind: 'suntik' },
+        ];
+
+        const DEFAULT_PRESETS_10 = Array.from({ length: 10 }, (_, i) => ({
+            id: `prst-def-${i + 1}`,
+            title: `JJ KECE #${i + 1}`,
+            link: 'https://alightcreative.com',
+            images: 3,
+            duration: 30,
+            audioVt: i % 2 === 0 ? 'https://tiktok.com/' : '',
+            usersCount: (i + 1) * 145
+        }));
+
+        let presetsDB = JSON.parse(localStorage.getItem('chery_presets_db') || 'null');
+        if (!Array.isArray(presetsDB) || presetsDB.length === 0) {
+            presetsDB = DEFAULT_PRESETS_10;
+            localStorage.setItem('chery_presets_db', JSON.stringify(presetsDB));
+        }
+
+        const fmtRp = (n) => 'Rp ' + Number(n || 0).toLocaleString('id-ID');
+
+        function formatCompactUsers(num) {
+            const n = Number(num || 0);
+            if (n >= 1000) {
+                const rb = (n / 1000).toFixed(1).replace(/\.0$/, '');
+                return `${rb}rb`;
+            }
+            return String(n);
+        }
+
+        // SUARA KETUKAN (Web Audio API - tanpa file eksternal)
+        let cheryAudioCtx = null;
+        function playTapSound(freq = 620, duration = 0.055, type = 'triangle', volume = 0.12) {
+            try {
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                if (!AudioCtx) return;
+                if (!cheryAudioCtx) cheryAudioCtx = new AudioCtx();
+                if (cheryAudioCtx.state === 'suspended') cheryAudioCtx.resume();
+                const osc = cheryAudioCtx.createOscillator();
+                const gain = cheryAudioCtx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, cheryAudioCtx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(freq * 0.55, cheryAudioCtx.currentTime + duration);
+                gain.gain.setValueAtTime(volume, cheryAudioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, cheryAudioCtx.currentTime + duration);
+                osc.connect(gain);
+                gain.connect(cheryAudioCtx.destination);
+                osc.start();
+                osc.stop(cheryAudioCtx.currentTime + duration);
+            } catch {}
+        }
+
+        // NOTIFIKASI BILAH GLOBAL
+        let cheryToastTimer = null;
+        function showToastBar(message, tone = 'info') {
+            const bar = document.getElementById('cheryToastBar');
+            const text = document.getElementById('cheryToastText');
+            const icon = document.getElementById('cheryToastIcon');
+            if (!bar || !text || !icon) return;
+
+            const toneMap = {
+                info: { bg: 'bg-pink-500 text-white', ico: 'fa-bell' },
+                success: { bg: 'bg-emerald-500 text-white', ico: 'fa-circle-check' },
+                warn: { bg: 'bg-amber-400 text-black', ico: 'fa-triangle-exclamation' },
+                error: { bg: 'bg-red-500 text-white', ico: 'fa-circle-xmark' }
+            };
+            const t = toneMap[tone] || toneMap.info;
+            icon.className = `w-6 h-6 rounded-md ${t.bg} flex items-center justify-center shrink-0 border border-black`;
+            icon.innerHTML = `<i class="fa-solid ${t.ico} text-[11px]"></i>`;
+            text.textContent = message;
+
+            bar.classList.add('show');
+            if (tone === 'success') playTapSound(880, 0.11, 'sine', 0.14);
+            else if (tone === 'error' || tone === 'warn') playTapSound(320, 0.12, 'sawtooth', 0.08);
+
+            clearTimeout(cheryToastTimer);
+            cheryToastTimer = setTimeout(hideToastBar, 3200);
+        }
+        function hideToastBar() {
+            const bar = document.getElementById('cheryToastBar');
+            if (bar) bar.classList.remove('show');
+        }
+
+        async function apiReq(url, opts = {}) {
+            try {
+                const res = await fetch(API + url, {
+                    ...opts,
+                    headers: { 'Content-Type': 'application/json', ...(token ? { Authorization: 'Bearer ' + token } : {}) }
+                });
+                if (!res.ok) return null;
+                return await res.json();
+            } catch {
+                return null;
+            }
+        }
+
+        function openRoute(route) {
+            const views = ['store', 'presetam', 'room', 'privat', 'deposit', 'cv', 'widraw', 'profile', 'admin'];
+            views.forEach(v => {
+                const el = document.getElementById('view-' + v);
+                if (el) el.classList.add('hidden');
+            });
+            const target = document.getElementById('view-' + route);
+            if (target) target.classList.remove('hidden');
+
+            const routeLabels = {
+                store: 'Menu Store dibuka',
+                presetam: 'Menu All Preset (Coming Soon)',
+                room: 'Room Chat Public dibuka',
+                privat: 'CS Privat dibuka',
+                deposit: 'Menu Deposit dibuka',
+                cv: 'Menu Jasa CV All Payment dibuka',
+                widraw: 'Menu Penarikan dibuka',
+                profile: 'Menu Profil dibuka',
+                admin: 'Admin Panel dibuka'
+            };
+            showToastBar(routeLabels[route] || `Menu ${route} dibuka`, 'info');
+
+            if (route === 'presetam') renderPresets();
+            if (route === 'room') loadRoomChat();
+            if (route === 'privat') loadPrivatChat();
+            if (route === 'widraw') loadWithdrawProofs();
+            if (route === 'admin') loadAdminData();
+        }
+
+        function renderProducts(category) {
+            const grid = document.getElementById('productGrid');
+            grid.innerHTML = '';
+            const filtered = category === 'all' ? productsList : productsList.filter(p => p.cat === category);
+
+            filtered.forEach(p => {
+                const card = document.createElement('div');
+                card.className = 'neob-box bg-white dark:bg-slate-900 rounded-xl p-2 sm:p-3 flex flex-col justify-between gap-2';
+                card.innerHTML = `
+                    <div class="space-y-0.5">
+                        <h4 class="font-extrabold text-[10px] sm:text-xs leading-tight line-clamp-2">${p.name}</h4>
+                        <p class="text-[9px] sm:text-[10px] text-slate-500 dark:text-slate-400 line-clamp-1">${p.desc}</p>
+                        <div class="text-[10px] sm:text-xs font-extrabold text-pink-500 pt-0.5">${fmtRp(p.price)}</div>
+                    </div>
+                    <button onclick="openCheckout('${p.id}')" class="w-full py-1.5 neob-box bg-pink-500 text-white rounded-lg text-[10px] sm:text-xs font-bold">Buy</button>
+                `;
+                grid.appendChild(card);
+            });
+
+            document.querySelectorAll('.cat-btn').forEach(btn => {
+                btn.classList.remove('bg-pink-500', 'text-white');
+                btn.classList.add('bg-white', 'dark:bg-slate-900');
+            });
+            const activeBtn = document.getElementById('cat-' + category);
+            if (activeBtn) {
+                activeBtn.classList.remove('bg-white', 'dark:bg-slate-900');
+                activeBtn.classList.add('bg-pink-500', 'text-white');
+            }
+        }
+        function filterCategory(cat) {
+            renderProducts(cat);
+            showToastBar(`Kategori: ${cat.toUpperCase()}`, 'info');
+        }
+
+        function renderPresets(highlightId = null) {
+            const grid = document.getElementById('presetGrid');
+            if (!grid) return;
+            const alertBox = document.getElementById('presetBannerAlert');
+            if (alertBox && PRESET_COMING_SOON) {
+                alertBox.textContent = '⏳ All Preset — Coming Soon (ditampilkan, tombol dikunci)';
+                alertBox.classList.remove('hidden');
+            }
+            grid.innerHTML = presetsDB.map((p) => {
+                const isNew = highlightId && p.id === highlightId;
+                return `
+                    <div id="card-${p.id}" class="neob-box ${isNew ? 'bg-amber-100 dark:bg-slate-800 ring-2 ring-emerald-400' : 'bg-white dark:bg-slate-900'} rounded-xl p-2.5 sm:p-3 flex flex-col justify-between gap-2 text-xs opacity-85">
+                        <div class="space-y-1">
+                            <div class="flex items-start justify-between gap-1">
+                                <h4 class="font-extrabold text-[11px] sm:text-xs leading-tight">${p.title}</h4>
+                                <span class="px-1.5 py-0.5 rounded bg-amber-300 text-black text-[9px] font-extrabold shrink-0">COMING SOON</span>
+                            </div>
+                            <div class="text-[10px] text-slate-500 dark:text-slate-400 space-y-0.5">
+                                <div>Total Gambar: <b>(${p.images} Gambar)</b></div>
+                                <div>Total Durasi: <b>(${p.duration} detik)</b></div>
+                                <div>VT Audio: ${p.audioVt ? `<span class="text-slate-400">Terkunci</span>` : '<i>Opsional</i>'}</div>
+                                <div>Dipakai: <b id="prst-count-${p.id}">${formatCompactUsers(p.usersCount)}</b> user</div>
+                            </div>
+                        </div>
+                        <button type="button" disabled aria-disabled="true" class="w-full py-2 neob-box bg-slate-400 text-slate-900 rounded-lg text-[10px] sm:text-xs font-extrabold text-center block cursor-not-allowed">
+                            COMING SOON
+                        </button>
+                    </div>
+                `;
+            }).join('');
+
+            if (highlightId) {
+                const targetEl = document.getElementById('card-' + highlightId);
+                if (targetEl) targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+        }
+
+        async function usePreset(id) {
+            if (PRESET_COMING_SOON) return;
+            const item = presetsDB.find(p => p.id === id);
+            if (!item) return;
+            item.usersCount = Number(item.usersCount || 0) + 1;
+            localStorage.setItem('chery_presets_db', JSON.stringify(presetsDB));
+            const lbl = document.getElementById('prst-count-' + id);
+            if (lbl) lbl.textContent = formatCompactUsers(item.usersCount);
+            await apiReq(`/api/presets/${encodeURIComponent(id)}/use`, { method: 'POST' });
+        }
+
+        function showPresetAddedNotif(preset) {
+            const alertBox = document.getElementById('presetBannerAlert');
+            if (alertBox) {
+                alertBox.textContent = `✨ ${preset.title} telah di tambahin (Coming Soon)`;
+                alertBox.classList.remove('hidden');
+            }
+            currentUser = currentUser || { username: 'Guest', notifications: [] };
+            currentUser.notifications = currentUser.notifications || [];
+            currentUser.notifications.unshift({ msg: `✨ ${preset.title} telah di tambahin (Coming Soon)` });
+            localStorage.setItem('chery_current_user', JSON.stringify(currentUser));
+            updateNotificationsBadge();
+            showToastBar(`✨ ${preset.title} telah ditambahkan`, 'success');
+            renderPresets(preset.id);
+        }
+
+        async function syncPresetsFromBackend() {
+            const data = await apiReq('/api/presets');
+            if (!Array.isArray(data?.presets) || data.presets.length === 0) return;
+            const prevIds = new Set(presetsDB.map(p => p.id));
+            const newest = data.presets.find(p => !prevIds.has(p.id));
+            presetsDB = data.presets;
+            localStorage.setItem('chery_presets_db', JSON.stringify(presetsDB));
+            if (newest) {
+                showPresetAddedNotif(newest);
+            } else if (!document.getElementById('view-presetam').classList.contains('hidden')) {
+                renderPresets();
+            }
+        }
+
+        function setPayMethod(m) {
+            selectedPayMethod = m;
+            ['dana', 'qris', 'saldo'].forEach(k => {
+                const el = document.getElementById('pm-' + k);
+                el.className = k === m ? 'py-2 neob-box bg-pink-500 text-white rounded-lg' : 'py-2 neob-box bg-white dark:bg-slate-800 rounded-lg';
+            });
+            document.getElementById('payDanaBox').classList.toggle('hidden', m !== 'dana');
+            document.getElementById('payQrisBox').classList.toggle('hidden', m !== 'qris');
+            document.getElementById('paySaldoBox').classList.toggle('hidden', m !== 'saldo');
+            showToastBar(`Metode bayar: ${m.toUpperCase()}`, 'info');
+        }
+
+        function openAuthModal() {
+            if (currentUser) {
+                showToastBar(`Anda sudah login sebagai ${currentUser.username}`, 'info');
+                alert(`Anda sudah login sebagai ${currentUser.username}`);
+                return;
+            }
+            document.getElementById('authModal').classList.remove('hidden');
+            showToastBar('Menu Login / Register dibuka', 'info');
+        }
+        function closeAuthModal() { document.getElementById('authModal').classList.add('hidden'); }
+        function toggleAuthMode() {
+            isRegisterMode = !isRegisterMode;
+            document.getElementById('authModalTitle').innerText = isRegisterMode ? 'Daftar Akun Baru' : 'Login Akun User';
+            document.getElementById('authSwitchText').innerText = isRegisterMode ? 'Sudah punya akun? Login disini' : 'Belum punya akun? Daftar disini';
+        }
+
+        async function submitAuth() {
+            const username = document.getElementById('authUsername').value.trim();
+            const email = document.getElementById('authEmail').value.trim();
+            const password = document.getElementById('authPassword').value.trim();
+            if (!username || !password) {
+                showToastBar('Username & password wajib diisi!', 'warn');
+                return alert('Username & password wajib diisi!');
+            }
+
+            const remote = await apiReq('/api/auth/' + (isRegisterMode ? 'register' : 'login'), {
+                method: 'POST', body: JSON.stringify({ username, email, password })
+            });
+            if (remote?.user) {
+                token = remote.token; currentUser = remote.user;
+                localStorage.setItem('chery_token', token);
+                localStorage.setItem('chery_current_user', JSON.stringify(currentUser));
+            } else {
+                if (isRegisterMode) {
+                    if (usersDB.some(u => u.username === username)) {
+                        showToastBar('Username sudah terdaftar!', 'error');
+                        return alert('Username sudah terdaftar!');
+                    }
+                    currentUser = { id: 'USR-' + Date.now().toString().slice(-5), username, name: username, email, password, role: 'member', saldo: 0, avatar: 'https://u.pone.rs/osaljtnq.jpg', notifications: [] };
+                    usersDB.push(currentUser);
+                    localStorage.setItem('chery_users_db', JSON.stringify(usersDB));
+                } else {
+                    const found = usersDB.find(u => u.username === username && u.password === password);
+                    if (!found) {
+                        showToastBar('Username atau Password salah!', 'error');
+                        return alert('Username atau Password salah!');
+                    }
+                    currentUser = found;
+                }
+                localStorage.setItem('chery_current_user', JSON.stringify(currentUser));
+            }
+            roomDB.push({ username: currentUser.name || currentUser.username, role: currentUser.role || 'member', text: `${currentUser.username} telah join grup`, system: true, time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) });
+            localStorage.setItem('chery_room_db', JSON.stringify(roomDB));
+            closeAuthModal();
+            updateUIAuth();
+            showToastBar(`Berhasil masuk sebagai ${currentUser.username}`, 'success');
+        }
+
+        function openAdminLoginModal() {
+            document.getElementById('adminLoginModal').classList.remove('hidden');
+            showToastBar('Menu Login Admin dibuka', 'info');
+        }
+        function closeAdminLoginModal() { document.getElementById('adminLoginModal').classList.add('hidden'); }
+
+        async function submitAdminLogin() {
+            const u = document.getElementById('adminUser').value.trim();
+            const p = document.getElementById('adminPass').value.trim();
+            const remote = await apiReq('/api/auth/admin-login', { method: 'POST', body: JSON.stringify({ username: u, password: p }) });
+            if (remote?.user) {
+                token = remote.token; currentUser = remote.user;
+                localStorage.setItem('chery_token', token);
+                localStorage.setItem('chery_current_user', JSON.stringify(currentUser));
+                closeAdminLoginModal();
+                updateUIAuth();
+                showToastBar('Login Admin berhasil!', 'success');
+                openRoute('admin');
+                return;
+            }
+            if ((u === 'CheryvL' && p === '11') || (u === 'Owner2' && p === 'owner2pass')) {
+                currentUser = { id: 'ADM-' + u, username: u, name: u, email: 'owner@cheryvl.local', role: 'admin', saldo: currentUser?.saldo || 0, avatar: 'https://u.pone.rs/osaljtnq.jpg', notifications: currentUser?.notifications || [] };
+                localStorage.setItem('chery_current_user', JSON.stringify(currentUser));
+                closeAdminLoginModal();
+                updateUIAuth();
+                showToastBar('Login Admin berhasil!', 'success');
+                openRoute('admin');
+            } else {
+                showToastBar('Username atau Password Admin salah!', 'error');
+                alert('Username atau Password Admin salah!');
+            }
+        }
+
+        function updateUIAuth() {
+            const saldo = currentUser?.saldo || 0;
+            document.getElementById('headerSaldo').innerText = fmtRp(saldo);
+            if (currentUser) {
+                document.getElementById('sidebarUserName').innerText = `${currentUser.name || currentUser.username} (${currentUser.role || 'member'})`;
+                document.getElementById('sidebarUserStatus').innerText = currentUser.email || '-';
+                document.getElementById('profName').value = currentUser.name || currentUser.username;
+                document.getElementById('profAvatar').value = currentUser.avatar || '';
+                document.getElementById('profEmailLocked').value = currentUser.email || '-';
+                document.getElementById('profIdLocked').value = currentUser.id || '-';
+                if (currentUser.avatar) {
+                    document.getElementById('headerDevAvatar').src = currentUser.avatar;
+                    document.getElementById('sidebarDevAvatar').src = currentUser.avatar;
+                }
+                document.getElementById('headerAdminBtn').classList.toggle('hidden', currentUser.role !== 'admin');
+                document.getElementById('authBtn').innerText = 'Logout (' + currentUser.username + ')';
+                document.getElementById('authBtn').onclick = () => {
+                    showToastBar('Logout berhasil', 'info');
+                    localStorage.removeItem('chery_current_user');
+                    localStorage.removeItem('chery_token');
+                    currentUser = null;
+                    token = '';
+                    setTimeout(() => location.reload(), 300);
+                };
+            }
+            updateNotificationsBadge();
+        }
+
+        function openCheckout(productId) {
+            if (!currentUser) {
+                showToastBar('Silakan Login/Register dulu sebelum membeli!', 'warn');
+                alert('Silakan Login/Register akun terlebih dahulu sebelum membeli!');
+                openAuthModal();
+                return;
+            }
+            currentSelectedProduct = productsList.find(p => p.id === productId);
+            if (!currentSelectedProduct) return;
+            document.getElementById('coProductName').innerText = currentSelectedProduct.name + ' (' + currentSelectedProduct.desc + ')';
+            document.getElementById('coProductPrice').innerText = fmtRp(currentSelectedProduct.price);
+            document.getElementById('coTargetLink').value = '';
+            setPayMethod('dana');
+            document.getElementById('checkoutModal').classList.remove('hidden');
+            showToastBar(`Checkout: ${currentSelectedProduct.name}`, 'info');
+        }
+        function closeCheckoutModal() { document.getElementById('checkoutModal').classList.add('hidden'); }
+
+        async function submitOrder() {
+            const target = document.getElementById('coTargetLink').value.trim();
+            if (!target) {
+                showToastBar('Masukkan link atau username target akun!', 'warn');
+                return alert('Masukkan link atau username target akun!');
+            }
+            if (selectedPayMethod === 'saldo') {
+                if ((currentUser.saldo || 0) < currentSelectedProduct.price) {
+                    showToastBar('Saldo tidak cukup!', 'error');
+                    return alert('Saldo tidak cukup!');
+                }
+                currentUser.saldo -= currentSelectedProduct.price;
+                localStorage.setItem('chery_current_user', JSON.stringify(currentUser));
+            }
+            const file = document.getElementById('proofFile').files[0];
+            const saveOrder = async (proofUrl = null) => {
+                const newOrder = {
+                    id: 'ORD-' + Date.now(),
+                    username: currentUser.name || currentUser.username,
+                    productName: currentSelectedProduct.name + ' - ' + currentSelectedProduct.desc,
+                    kind: currentSelectedProduct.kind || 'suntik',
+                    finalPrice: currentSelectedProduct.price,
+                    target,
+                    paymentMethod: selectedPayMethod,
+                    status: 'Pending',
+                    proof: proofUrl,
+                    time: new Date().toLocaleString('id-ID')
+                };
+                ordersDB.unshift(newOrder);
+                localStorage.setItem('chery_orders_db', JSON.stringify(ordersDB));
+                await apiReq('/api/orders', { method: 'POST', body: JSON.stringify({ productId: currentSelectedProduct.id, target, paymentMethod: selectedPayMethod, proof: proofUrl }) });
+                closeCheckoutModal();
+                updateUIAuth();
+                showToastBar('Pesanan berhasil dikirim! Menunggu konfirmasi admin.', 'success');
+                alert('Pesanan berhasil dikirim! Silakan cek menu notifikasi atau chat CS Bot untuk konfirmasi admin.');
+            };
+            if (file) {
+                const r = new FileReader();
+                r.onload = (e) => saveOrder(e.target.result);
+                r.readAsDataURL(file);
+            } else {
+                saveOrder(null);
+            }
+        }
+
+        function setOrderAction(idx, action) {
+            const ord = ordersDB[idx];
+            if (!ord) return;
+            currentUser.notifications = currentUser.notifications || [];
+            if (action === 'accept') {
+                ord.status = 'Accepted';
+                currentUser.notifications.unshift({ msg: `✅ Transaksi sukses (${ord.productName})` });
+                showToastBar(`Order #${idx + 1} di-Accept`, 'success');
+            } else if (action === 'tolak') {
+                ord.status = 'Ditolak';
+                currentUser.notifications.unshift({ msg: `❌ Transaksi ditolak (${ord.productName})` });
+                showToastBar(`Order #${idx + 1} ditolak`, 'error');
+            } else if (action === 'proses') {
+                ord.status = 'Diproses';
+                currentUser.notifications.unshift({ msg: `🧾 Kuitansi proses: ${ord.productName}`, receipt: ord });
+                showToastBar(`Order #${idx + 1} diproses`, 'info');
+            } else if (action === 'sukses') {
+                ord.status = 'Sukses';
+                const text = ord.kind === 'suntik' ? `⚡ Suntik ${ord.productName} selesai!` : `🎉 ${ord.productName} telah sukses masuk ke akun anda!`;
+                currentUser.notifications.unshift({ msg: text, receipt: ord });
+                showToastBar(`Order #${idx + 1} Sukses!`, 'success');
+            }
+            localStorage.setItem('chery_orders_db', JSON.stringify(ordersDB));
+            localStorage.setItem('chery_current_user', JSON.stringify(currentUser));
+            loadAdminData();
+            updateUIAuth();
+        }
+
+        function renderTypedReceipt(order) {
+            const canvas = document.getElementById('receiptCanvas');
+            const dl = document.getElementById('downloadReceiptBtn');
+            const ctx = canvas.getContext('2d');
+            canvas.classList.remove('hidden');
+            dl.classList.add('hidden');
+            showToastBar('Menyiapkan kuitansi resmi...', 'info');
+
+            const lines = [
+                'KUITANSI TRANSAKSI RESMI',
+                '----------------------------------------',
+                `ID Order : ${order.id}`,
+                `Produk   : ${order.productName}`,
+                `Harga    : ${fmtRp(order.finalPrice)}`,
+                `Waktu    : ${order.time}`,
+                `Status   : ${order.status}`,
+                '----------------------------------------',
+                'CheryvL Store - 2027'
+            ];
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            ctx.save();
+            ctx.globalAlpha = 0.08;
+            ctx.fillStyle = '#ec4899';
+            ctx.font = 'bold 32px monospace';
+            ctx.rotate(-0.28);
+            for (let y = -80; y < 600; y += 110) {
+                for (let x = -200; x < 700; x += 360) ctx.fillText('CheryvL Store - 2027', x, y);
+            }
+            ctx.restore();
+
+            ctx.font = 'bold 19px monospace';
+            let li = 0, ci = 0;
+            const t = setInterval(() => {
+                if (li >= lines.length) {
+                    clearInterval(t);
+                    dl.href = canvas.toDataURL('image/png');
+                    dl.classList.remove('hidden');
+                    showToastBar('Kuitansi PNG siap diunduh!', 'success');
+                    return;
+                }
+                const part = lines[li].slice(0, ci + 1);
+                ctx.fillStyle = '#ffffff';
+                ctx.fillRect(24, 24 + li * 42, 592, 36);
+                ctx.fillStyle = li === lines.length - 1 ? '#db2777' : '#111827';
+                ctx.fillText(part, 32, 50 + li * 42);
+                ci++;
+                if (ci >= lines[li].length) { li++; ci = 0; }
+            }, 25);
+        }
+
+        function loadAdminData() {
+            document.getElementById('admOrderCount').innerText = ordersDB.length;
+            const ordList = document.getElementById('adminOrdersList');
+            ordList.innerHTML = ordersDB.length ? '' : '<div class="text-slate-400 text-center py-3">Belum ada pesanan.</div>';
+            ordersDB.forEach((ord, idx) => {
+                const div = document.createElement('div');
+                div.className = 'bg-slate-100 dark:bg-slate-800 p-3 rounded-xl border border-black space-y-2';
+                div.innerHTML = `
+                    <div class="flex justify-between font-bold"><span>#${idx + 1} ${ord.productName}</span><span>${ord.status}</span></div>
+                    <div class="text-[11px]">User: <b>${ord.username}</b> | ${fmtRp(ord.finalPrice)} | ${ord.target}</div>
+                    <div class="flex flex-wrap gap-1.5">
+                        <button onclick="setOrderAction(${idx},'accept')" class="px-2.5 py-1 rounded bg-emerald-600 text-white font-bold">Accept</button>
+                        <button onclick="setOrderAction(${idx},'tolak')" class="px-2.5 py-1 rounded bg-red-600 text-white font-bold">Tolak</button>
+                        <button onclick="setOrderAction(${idx},'proses')" class="px-2.5 py-1 rounded bg-amber-400 text-black font-bold">Proses</button>
+                        <button onclick="setOrderAction(${idx},'sukses')" class="px-2.5 py-1 rounded bg-sky-500 text-black font-bold">Sukses</button>
+                    </div>
+                `;
+                ordList.appendChild(div);
+            });
+            document.getElementById('admChatCount').innerText = chatDB.length;
+            const contacts = document.getElementById('adminChatContacts');
+            const unique = [...new Set(chatDB.map(c => c.sender))].filter(s => !['CS Bot', 'Admin'].includes(s));
+            contacts.innerHTML = unique.map(u => `<button onclick="selectAdminChat('${u}')" class="w-full text-left p-2 rounded-lg font-bold border ${activeAdminChatUser === u ? 'bg-purple-600 text-white' : 'bg-white dark:bg-slate-900'}">${u}</button>`).join('');
+        }
+
+        function selectAdminChat(u) {
+            activeAdminChatUser = u;
+            loadAdminData();
+            const area = document.getElementById('adminChatMessages');
+            document.getElementById('adminActiveChatHeader').innerText = 'Chat dengan: ' + u;
+            area.innerHTML = chatDB.filter(c => c.sender === u || c.receiver === u).map(c => `<div class="p-2 rounded-lg bg-white dark:bg-slate-900 border"><b>${c.sender}:</b> ${c.message}</div>`).join('');
+            showToastBar(`Membuka chat CS dengan ${u}`, 'info');
+        }
+        function sendAdminChat() {
+            const inp = document.getElementById('adminChatInput');
+            if (!inp.value.trim() || !activeAdminChatUser) return;
+            chatDB.push({ sender: 'Admin', receiver: activeAdminChatUser, message: inp.value.trim(), time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) });
+            localStorage.setItem('chery_chat_db', JSON.stringify(chatDB));
+            inp.value = '';
+            selectAdminChat(activeAdminChatUser);
+            showToastBar('Balasan Admin terkirim', 'success');
+        }
+
+        function copyRoomLink() {
+            const link = `${location.origin}/roomchatlink?room=${encodeURIComponent(currentRoom)}`;
+            navigator.clipboard?.writeText(link);
+            showToastBar('Tautan room chat disalin!', 'success');
+            alert('Tautan disalin: ' + link);
+        }
+        function loadRoomChat() {
+            if (!currentUser) {
+                showToastBar('Wajib login dulu untuk join room chat!', 'warn');
+                alert('Wajib register/login dulu untuk join room!');
+                openAuthModal();
+                return;
+            }
+            document.getElementById('roomNameLbl').innerText = currentRoom;
+            document.getElementById('roomInviteLink').value = `${location.origin}/roomchatlink?room=${encodeURIComponent(currentRoom)}`;
+            document.getElementById('roomOnlineLbl').innerText = Math.max(1, new Set(roomDB.map(r => r.username)).size);
+            document.getElementById('roomChatBox').innerHTML = roomDB.map(m => m.system
+                ? `<div class="text-center text-[11px] text-emerald-500 font-bold">${m.text}</div>`
+                : `<div class="bg-slate-100 dark:bg-slate-800 p-2 rounded-lg border border-black"><b>${m.username}</b> [${m.role}]: ${m.text} <span class="text-[9px] opacity-60">${m.time}</span></div>`
+            ).join('');
+        }
+        function sendRoomMessage() {
+            const inp = document.getElementById('roomChatInput');
+            if (!inp.value.trim() || !currentUser) return;
+            roomDB.push({ username: currentUser.name || currentUser.username, role: currentUser.role || 'member', text: inp.value.trim(), time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) });
+            localStorage.setItem('chery_room_db', JSON.stringify(roomDB));
+            inp.value = '';
+            loadRoomChat();
+            showToastBar('Pesan room chat terkirim', 'success');
+        }
+
+        function loadPrivatChat() {
+            if (!currentUser) return openAuthModal();
+            document.getElementById('privatChatBox').innerHTML = chatDB.filter(c => c.sender === currentUser.username || c.receiver === currentUser.username).map(c => `<div class="bg-slate-100 dark:bg-slate-800 p-2 rounded-lg"><b>${c.sender}:</b> ${c.message}</div>`).join('');
+        }
+        function sendPrivatMessage() {
+            const inp = document.getElementById('privatChatInput');
+            if (!inp.value.trim() || !currentUser) return;
+            chatDB.push({ sender: currentUser.username, receiver: 'Admin', message: inp.value.trim(), time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) });
+            localStorage.setItem('chery_chat_db', JSON.stringify(chatDB));
+            inp.value = '';
+            loadPrivatChat();
+            showToastBar('Pesan CS Privat terkirim ke admin', 'success');
+        }
+
+        function saveProfile() {
+            if (!currentUser) return openAuthModal();
+            currentUser.name = document.getElementById('profName').value.trim() || currentUser.username;
+            currentUser.avatar = document.getElementById('profAvatar').value.trim() || currentUser.avatar;
+            localStorage.setItem('chery_current_user', JSON.stringify(currentUser));
+            updateUIAuth();
+            showToastBar('Nama & PP profil tersimpan!', 'success');
+            alert('Nama & PP tersimpan!');
+        }
+
+        async function submitDeposit() {
+            if (!currentUser) return openAuthModal();
+            const amount = Number(document.getElementById('depAmount').value);
+            if (amount < 10000 || amount > 1000000) {
+                showToastBar('Nominal deposit harus 10K - 1JT!', 'warn');
+                return alert('Minimal 10K dan maksimal 1JT!');
+            }
+            const deps = JSON.parse(localStorage.getItem('chery_deposits_db') || '[]');
+            deps.unshift({ username: currentUser.username, amount, status: 'Pending', createdAt: new Date().toLocaleString('id-ID') });
+            localStorage.setItem('chery_deposits_db', JSON.stringify(deps));
+            await apiReq('/api/deposits', { method: 'POST', body: JSON.stringify({ amount }) });
+            showToastBar('Deposit terkirim, menunggu ACC owner!', 'success');
+            alert('Deposit terkirim, menunggu ACC owner!');
+        }
+        async function submitCv() {
+            if (!currentUser) return openAuthModal();
+            const method = document.getElementById('cvMethod').value;
+            const amount = Number(document.getElementById('cvAmount').value);
+            await apiReq('/api/cv', { method: 'POST', body: JSON.stringify({ method, amount }) });
+            showToastBar('Permintaan CV terkirim ke admin!', 'success');
+            alert('Permintaan CV terkirim ke admin!');
+        }
+        function loadWithdrawProofs() {
+            const deps = JSON.parse(localStorage.getItem('chery_deposits_db') || '[]').filter(d => d.username === currentUser?.username);
+            document.getElementById('wdProofList').innerHTML = deps.length ? deps.map(d => `<div>• ${fmtRp(d.amount)} — <b>${d.status}</b> (${d.createdAt})</div>`).join('') : 'Belum ada bukti deposit.';
+        }
+        async function submitWithdraw() {
+            if (!currentUser) return openAuthModal();
+            const amount = Number(document.getElementById('wdAmount').value);
+            const dest = document.getElementById('wdDest').value;
+            const number = document.getElementById('wdNumber').value.trim();
+            const holder = document.getElementById('wdHolder').value.trim();
+            if (amount < 5000) {
+                showToastBar('Minimal penarikan 5K!', 'warn');
+                return alert('Minimal penarikan 5K!');
+            }
+            const fee = dest === 'dana' ? 0 : dest === 'bank' ? 3000 : 1000;
+            if ((currentUser.saldo || 0) < amount + fee) {
+                showToastBar('Saldo tidak cukup (termasuk biaya admin)!', 'error');
+                return alert('Saldo tidak cukup (termasuk biaya admin)!');
+            }
+            await apiReq('/api/withdraw', { method: 'POST', body: JSON.stringify({ amount, dest, number, holder }) });
+            showToastBar('Permintaan penarikan masuk ke Telegram owner!', 'success');
+            alert('Permintaan penarikan masuk ke Telegram owner!');
+        }
+
+        function openNotifications() {
+            if (!currentUser) {
+                showToastBar('Silakan login untuk melihat notifikasi.', 'warn');
+                alert('Silakan login terlebih dahulu.');
+                openAuthModal();
+                return;
+            }
+            const list = document.getElementById('userNotifList');
+            const notifs = currentUser.notifications || [];
+            list.innerHTML = notifs.length ? notifs.map((n) => `
+                <div class="p-3 rounded-xl border border-black bg-slate-100 dark:bg-slate-800 flex justify-between items-center gap-2">
+                    <span>${n.msg}</span>
+                    ${n.receipt ? `<button onclick='renderTypedReceipt(${JSON.stringify(n.receipt)})' class="px-2 py-1 rounded bg-pink-500 text-white font-bold shrink-0">Kuitansi</button>` : ''}
+                </div>
+            `).join('') : '<div class="text-center py-4 text-slate-400">Belum ada notifikasi.</div>';
+            document.getElementById('notifModal').classList.remove('hidden');
+            showToastBar('Panel Notifikasi dibuka', 'info');
+        }
+        function closeNotifications() { document.getElementById('notifModal').classList.add('hidden'); }
+        function updateNotificationsBadge() {
+            const count = currentUser?.notifications?.length || 0;
+            const badge = document.getElementById('notifBadge');
+            badge.innerText = count;
+            badge.classList.toggle('hidden', count === 0);
+        }
+
+        function openChatRoom() {
+            if (!currentUser) {
+                showToastBar('Silakan login untuk membuka CS Bot.', 'warn');
+                alert('Silakan login terlebih dahulu untuk menggunakan CS Bot.');
+                openAuthModal();
+                return;
+            }
+            renderUserChat();
+            document.getElementById('chatModal').classList.remove('hidden');
+            showToastBar('CS Bot CheryvL Store dibuka', 'info');
+        }
+        function closeChatRoom() { document.getElementById('chatModal').classList.add('hidden'); }
+        function renderUserChat() {
+            const container = document.getElementById('userChatMessages');
+            const myChats = chatDB.filter(c => c.sender === currentUser.username || c.receiver === currentUser.username || c.receiver === 'All' || c.sender === 'CS Bot' || c.sender === 'Admin');
+            container.innerHTML = myChats.map(c => {
+                const isMe = c.sender === currentUser.username;
+                return `<div class="flex ${isMe ? 'justify-end' : 'justify-start'}"><div class="max-w-[80%] p-3 rounded-2xl text-xs ${isMe ? 'bg-pink-500 text-white' : 'bg-white dark:bg-slate-900 border border-slate-300'}"><b>${c.sender}:</b> ${c.message}</div></div>`;
+            }).join('');
+        }
+        function sendUserChat() {
+            const input = document.getElementById('userChatInput');
+            if (!input.value.trim() || !currentUser) return;
+            chatDB.push({ sender: currentUser.username, receiver: 'Admin', message: input.value.trim(), time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) });
+            localStorage.setItem('chery_chat_db', JSON.stringify(chatDB));
+            input.value = '';
+            renderUserChat();
+            showToastBar('Pesan terkirim ke CS Bot!', 'success');
+        }
+        function sendChatImage(input) {
+            if (!currentUser || !input.files[0]) return;
+            const r = new FileReader();
+            r.onload = (e) => {
+                chatDB.push({ sender: currentUser.username, receiver: 'Admin', message: '[Bukti Transfer]', image: e.target.result, time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) });
+                localStorage.setItem('chery_chat_db', JSON.stringify(chatDB));
+                renderUserChat();
+                showToastBar('Bukti transfer terkirim ke CS Bot!', 'success');
+            };
+            r.readAsDataURL(input.files[0]);
+        }
+
+        function switchAdminTab(tab) {
+            ['orders', 'chats'].forEach(t => {
+                document.getElementById('admContent-' + t).classList.add('hidden');
+                document.getElementById('admTab-' + t).className = 'p-2.5 neob-box bg-white dark:bg-slate-900 rounded-xl text-center';
+            });
+            document.getElementById('admContent-' + tab).classList.remove('hidden');
+            document.getElementById('admTab-' + tab).className = 'p-2.5 neob-box bg-purple-600 text-white rounded-xl text-center';
+            showToastBar(`Admin Tab: ${tab.toUpperCase()}`, 'info');
+        }
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('-translate-x-full');
+            document.getElementById('sidebarOverlay').classList.toggle('hidden');
+            showToastBar('Menu Sidebar di-toggle', 'info');
+        }
+        function toggleTheme() {
+            const html = document.documentElement;
+            const icon = document.getElementById('themeIcon');
+            if (html.classList.contains('dark')) {
+                html.classList.remove('dark'); html.classList.add('light'); icon.className = 'fa-solid fa-moon';
+                showToastBar('Mode Terang aktif', 'info');
+            } else {
+                html.classList.remove('light'); html.classList.add('dark'); icon.className = 'fa-solid fa-sun';
+                showToastBar('Mode Gelap aktif', 'info');
+            }
+        }
+
+        // Listener global untuk animasi ketukan + suara di setiap ketukan
+        document.addEventListener('pointerdown', (e) => {
+            const ripple = document.createElement('span');
+            ripple.className = 'tap-ripple';
+            ripple.style.left = e.clientX + 'px';
+            ripple.style.top = e.clientY + 'px';
+            document.body.appendChild(ripple);
+            setTimeout(() => ripple.remove(), 450);
+
+            const target = e.target.closest('button, a, .neob-box, input, select');
+            if (target) {
+                target.classList.remove('tap-pop');
+                void target.offsetWidth;
+                target.classList.add('tap-pop');
+                playTapSound(target.tagName === 'BUTTON' ? 740 : 540, 0.05, 'triangle', 0.11);
+            } else {
+                playTapSound(420, 0.035, 'sine', 0.05);
+            }
+        }, { passive: true });
+
+        window.addEventListener('DOMContentLoaded', async () => {
+            const boot = await apiReq('/api/bootstrap');
+            if (boot?.products?.length) productsList = boot.products;
+            renderProducts('all');
+            renderPresets();
+            updateUIAuth();
+            if (location.pathname.endsWith('/roomchatlink')) openRoute('room');
+            if (location.pathname.endsWith('/presetam')) openRoute('presetam');
+            await syncPresetsFromBackend();
+            setInterval(() => { syncPresetsFromBackend().catch(() => {}); }, 5000);
+        });
+    </script>
+</body>
+</html>
